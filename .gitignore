@@ -1,0 +1,11 @@
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary & Log files
+*.log
+*.tmp
+
+# Uploads test files
+uploads/test_doc_*
