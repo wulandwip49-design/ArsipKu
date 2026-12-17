@@ -36,5 +36,6 @@ function user_aktif(): array {
         'username'     => $_SESSION['username'] ?? 'Tamu',
         'nama_lengkap' => $_SESSION['nama_lengkap'] ?? 'Pengguna',
         'role'         => $_SESSION['role'] ?? 'mahasiswa',
+        'foto_profil'  => $_SESSION['foto_profil'] ?? null,
     ];
 }

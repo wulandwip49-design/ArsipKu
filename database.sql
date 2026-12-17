@@ -25,6 +25,29 @@ CREATE TABLE IF NOT EXISTS mata_kuliah (
     UNIQUE KEY uniq_matkul_sem (nama, semester)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Tabel Sertifikat (Simpan Sertifikat & Penghargaan)
+CREATE TABLE IF NOT EXISTS sertifikat (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(255) NOT NULL,
+    penyelenggara VARCHAR(150) NOT NULL,
+    kategori ENUM('Seminar', 'Pelatihan', 'Lomba', 'Magang', 'Organisasi', 'Lainnya') NOT NULL DEFAULT 'Seminar',
+    semester INT(2) NOT NULL DEFAULT 1,
+    tanggal_terbit DATE NULL DEFAULT NULL,
+    nomor_sertifikat VARCHAR(100) NULL DEFAULT NULL,
+    nama_file VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabel Catatan Kalender (Acara & Pengingat Harian)
+CREATE TABLE IF NOT EXISTS catatan_kalender (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    tanggal DATE NOT NULL,
+    judul_acara VARCHAR(100) NOT NULL,
+    catatan TEXT NULL DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_tanggal (tanggal)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Tabel Pengguna (Autentikasi & Multi-User)
 CREATE TABLE IF NOT EXISTS users (
     id INT(11) AUTO_INCREMENT PRIMARY KEY,
@@ -32,6 +55,7 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role ENUM('admin', 'mahasiswa') DEFAULT 'mahasiswa',
+    foto_profil VARCHAR(255) NULL DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
